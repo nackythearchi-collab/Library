@@ -63,12 +63,12 @@ GitHub is fine for a few hundred assets. If the library grows past roughly 1 GB,
 
 ## Hosting and the main website
 
-This repo is its own site. Deploy it on Netlify (Import from GitHub, no build command) and point a subdomain at it, e.g. `library.nikobuilds.com`.
+This repo is its own site. Deploy it on Netlify (Import from GitHub, no build command) and it lives at https://librarycollage.netlify.app.
 
 - **Browse + upload** live here, in `index.html`. Uploads use Netlify Forms (`sticker-submit`), so turn Forms on for this site. Submissions appear in Netlify → Forms; nothing goes live until you move an image into `inbox/<pack>/` and push.
-- **The main website** stays in its own repo. Its nav links to this subdomain, and its home page can read `https://library.nikobuilds.com/manifest.json` (CORS is open in `netlify.toml`) to show counts or featured stickers.
+- **The main website** stays in its own repo. Its nav links to this subdomain, and its home page can read `https://librarycollage.netlify.app/manifest.json` (CORS is open in `netlify.toml`) to show counts or featured stickers.
 - **Updating:** push to `inbox/` → the Action processes it and commits `library/` + `manifest.json` → Netlify redeploys. No HTML changes needed.
-- Links back to the main website use `https://nikobuilds.com`; replace it with your real domain in `index.html`.
+- Links back to the main website go to https://nikobuilds.netlify.app.
 
 ## Accepting submissions (one button)
 

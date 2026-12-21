@@ -1,0 +1,58 @@
+name: Process inbox
+
+on:
+  pull_request:
+    paths: ["inbox/**"]
+  push:
+    branches: [main]
+    paths: ["inbox/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      # Pull requests: process into the runner only, show previews, never commit.
+      - name: Check and preview (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          set -o pipefail
+          python scripts/process.py --keep-inbox | tee result.txt
+          {
+            echo "## Collage library check"
+            echo '```'
+            cat result.txt
+            echo '```'
+            echo "Download the **previews** artifact below to see the stickers."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload previews
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: library/**/preview.webp
+          if-no-files-found: ignore
+
+      # Main branch: process for real and commit the library + manifest.
+      - name: Process and commit (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          python scripts/process.py
+          git config user.name  "collage-bot"
+          git config user.email "collage-bot@users.noreply.github.com"
+          git add -A library manifest.json inbox
+          git diff --cached --quiet || git commit -m "Process inbox: $(date -u +%F)"
+          git push

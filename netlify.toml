@@ -1,0 +1,28 @@
+# Library site: serves the library page, manifest.json and the PNGs.
+# The main niko_builds website reads manifest.json from here, so allow cross-site reads.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/library/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=86400"
+
+# Keep tooling and the raw inbox off the public site.
+[[redirects]]
+  from = "/inbox/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404"
+  status = 404
+  force = true

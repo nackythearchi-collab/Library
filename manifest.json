@@ -1,0 +1,422 @@
+{
+  "assets": [
+    {
+      "id": "mediterranean/bougainvillea-wall",
+      "pack": "mediterranean",
+      "name": "Bougainvillea Wall",
+      "tags": [
+        "flowers",
+        "plants",
+        "wipe",
+        "transition"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 980,
+      "height": 1683,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/bougainvillea-wall/clean.png",
+        "sticker": "library/mediterranean/bougainvillea-wall/sticker.png",
+        "preview": "library/mediterranean/bougainvillea-wall/preview.webp"
+      }
+    },
+    {
+      "id": "mediterranean/cypress-row",
+      "pack": "mediterranean",
+      "name": "Cypress Row",
+      "tags": [
+        "tree",
+        "plants",
+        "wipe",
+        "transition"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 948,
+      "height": 1676,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/cypress-row/clean.png",
+        "sticker": "library/mediterranean/cypress-row/sticker.png",
+        "preview": "library/mediterranean/cypress-row/preview.webp"
+      }
+    },
+    {
+      "id": "mediterranean/motor-yacht",
+      "pack": "mediterranean",
+      "name": "Motor Yacht",
+      "tags": [
+        "boat",
+        "sea",
+        "luxury"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 2058,
+      "height": 667,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/motor-yacht/clean.png",
+        "sticker": "library/mediterranean/motor-yacht/sticker.png",
+        "preview": "library/mediterranean/motor-yacht/preview.webp"
+      }
+    },
+    {
+      "id": "mediterranean/olive-tree",
+      "pack": "mediterranean",
+      "name": "Olive Tree",
+      "tags": [
+        "tree",
+        "plants",
+        "wipe",
+        "transition"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 963,
+      "height": 1609,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/olive-tree/clean.png",
+        "sticker": "library/mediterranean/olive-tree/sticker.png",
+        "preview": "library/mediterranean/olive-tree/preview.webp"
+      }
+    },
+    {
+      "id": "mediterranean/pool-diver",
+      "pack": "mediterranean",
+      "name": "Pool Diver",
+      "tags": [
+        "person",
+        "swimming",
+        "pool",
+        "summer"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 2063,
+      "height": 601,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/pool-diver/clean.png",
+        "sticker": "library/mediterranean/pool-diver/sticker.png",
+        "preview": "library/mediterranean/pool-diver/preview.webp"
+      }
+    },
+    {
+      "id": "mediterranean/vintage-scooter",
+      "pack": "mediterranean",
+      "name": "Vintage Scooter",
+      "tags": [
+        "vehicle",
+        "scooter",
+        "retro",
+        "street"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1392,
+      "height": 981,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/vintage-scooter/clean.png",
+        "sticker": "library/mediterranean/vintage-scooter/sticker.png",
+        "preview": "library/mediterranean/vintage-scooter/preview.webp"
+      }
+    },
+    {
+      "id": "mediterranean/water-splash",
+      "pack": "mediterranean",
+      "name": "Water Splash",
+      "tags": [
+        "water",
+        "splash",
+        "pool"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1614,
+      "height": 673,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/water-splash/clean.png",
+        "sticker": "library/mediterranean/water-splash/sticker.png",
+        "preview": "library/mediterranean/water-splash/preview.webp"
+      }
+    },
+    {
+      "id": "mediterranean/woman-in-linen-dress",
+      "pack": "mediterranean",
+      "name": "Woman In Linen Dress",
+      "tags": [
+        "person",
+        "walking",
+        "summer",
+        "fashion"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 876,
+      "height": 1495,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/mediterranean/woman-in-linen-dress/clean.png",
+        "sticker": "library/mediterranean/woman-in-linen-dress/sticker.png",
+        "preview": "library/mediterranean/woman-in-linen-dress/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/clapperboard",
+      "pack": "old-hollywood",
+      "name": "Clapperboard",
+      "tags": [
+        "cinema",
+        "film",
+        "slate"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1069,
+      "height": 1196,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/old-hollywood/clapperboard/clean.png",
+        "sticker": "library/old-hollywood/clapperboard/sticker.png",
+        "preview": "library/old-hollywood/clapperboard/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/film-camera",
+      "pack": "old-hollywood",
+      "name": "Film Camera",
+      "tags": [
+        "camera",
+        "cinema",
+        "tripod"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 894,
+      "height": 1669,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/old-hollywood/film-camera/clean.png",
+        "sticker": "library/old-hollywood/film-camera/sticker.png",
+        "preview": "library/old-hollywood/film-camera/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/film-director",
+      "pack": "old-hollywood",
+      "name": "Film Director",
+      "tags": [
+        "person",
+        "director",
+        "megaphone",
+        "cinema"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 853,
+      "height": 1535,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/old-hollywood/film-director/clean.png",
+        "sticker": "library/old-hollywood/film-director/sticker.png",
+        "preview": "library/old-hollywood/film-director/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/film-reels",
+      "pack": "old-hollywood",
+      "name": "Film Reels",
+      "tags": [
+        "film",
+        "cinema",
+        "wipe",
+        "transition"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 958,
+      "height": 1711,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/old-hollywood/film-reels/clean.png",
+        "sticker": "library/old-hollywood/film-reels/sticker.png",
+        "preview": "library/old-hollywood/film-reels/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/studio-spotlight",
+      "pack": "old-hollywood",
+      "name": "Studio Spotlight",
+      "tags": [
+        "light",
+        "cinema",
+        "studio"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 720,
+      "height": 1630,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/old-hollywood/studio-spotlight/clean.png",
+        "sticker": "library/old-hollywood/studio-spotlight/sticker.png",
+        "preview": "library/old-hollywood/studio-spotlight/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/velvet-curtain",
+      "pack": "old-hollywood",
+      "name": "Velvet Curtain",
+      "tags": [
+        "theater",
+        "curtain",
+        "wipe",
+        "transition"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 992,
+      "height": 1685,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/old-hollywood/velvet-curtain/clean.png",
+        "sticker": "library/old-hollywood/velvet-curtain/sticker.png",
+        "preview": "library/old-hollywood/velvet-curtain/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/vintage-convertible",
+      "pack": "old-hollywood",
+      "name": "Vintage Convertible",
+      "tags": [
+        "car",
+        "vehicle",
+        "1940s"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1845,
+      "height": 655,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/old-hollywood/vintage-convertible/clean.png",
+        "sticker": "library/old-hollywood/vintage-convertible/sticker.png",
+        "preview": "library/old-hollywood/vintage-convertible/preview.webp"
+      }
+    },
+    {
+      "id": "sky/cloud-01",
+      "pack": "sky",
+      "name": "Cloud 01",
+      "tags": [
+        "cloud",
+        "sky",
+        "weather"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 872,
+      "height": 472,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/sky/cloud-01/clean.png",
+        "sticker": "library/sky/cloud-01/sticker.png",
+        "preview": "library/sky/cloud-01/preview.webp"
+      }
+    },
+    {
+      "id": "sky/cloud-02",
+      "pack": "sky",
+      "name": "Cloud 02",
+      "tags": [
+        "cloud",
+        "sky",
+        "weather"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 941,
+      "height": 468,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/sky/cloud-02/clean.png",
+        "sticker": "library/sky/cloud-02/sticker.png",
+        "preview": "library/sky/cloud-02/preview.webp"
+      }
+    },
+    {
+      "id": "sky/cloud-03",
+      "pack": "sky",
+      "name": "Cloud 03",
+      "tags": [
+        "cloud",
+        "sky",
+        "weather"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 836,
+      "height": 363,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/sky/cloud-03/clean.png",
+        "sticker": "library/sky/cloud-03/sticker.png",
+        "preview": "library/sky/cloud-03/preview.webp"
+      }
+    },
+    {
+      "id": "sky/seagull",
+      "pack": "sky",
+      "name": "Seagull",
+      "tags": [
+        "bird",
+        "sky",
+        "sea",
+        "flying"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1419,
+      "height": 941,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/sky/seagull/clean.png",
+        "sticker": "library/sky/seagull/sticker.png",
+        "preview": "library/sky/seagull/preview.webp"
+      }
+    },
+    {
+      "id": "sky/seaplane",
+      "pack": "sky",
+      "name": "Seaplane",
+      "tags": [
+        "plane",
+        "aircraft",
+        "flying",
+        "vintage"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1556,
+      "height": 677,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/sky/seaplane/clean.png",
+        "sticker": "library/sky/seaplane/sticker.png",
+        "preview": "library/sky/seaplane/preview.webp"
+      }
+    }
+  ],
+  "packs": [
+    "mediterranean",
+    "old-hollywood",
+    "sky"
+  ],
+  "updated": "2026-12-21",
+  "license": "CC0-1.0"
+}

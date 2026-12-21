@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collage library — niko_builds</title>
+<meta name="description" content="Free CC0 collage stickers, wipes and GIFs for AI film and motion edits, plus an upload area to submit your own cut-out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..500&family=Martian+Mono:wdth,wght@75..112,300..500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<!-- Main website: change SITE links (https://nikobuilds.com) to your real domain. -->
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span>
+<div class="hud tl M">Sys.op // niko_builds<br><span class="k">Lat:</span> <span id="lat">38.1544</span> / <span class="k">Lng:</span> <span id="lng">23.9667</span></div>
+<div class="hud br2 M">Status: active<br><span class="k" id="clk">00:00:00</span></div>
+<div class="cur" id="cur"></div>
+<div class="toast M" id="toast" role="status"></div>
+
+<nav>
+ <a class="logo X" href="https://nikobuilds.com/" style="gap:0">niko<span style="color:var(--ac)">_</span>builds</a>
+ <ul class="M"><li><a href="https://nikobuilds.com/#work">Work</a></li><li><a href="./" aria-current="page" style="color:var(--ac)">Library</a></li><li><a href="https://nikobuilds.com/prompts.html">Prompts</a></li><li><a href="https://nikobuilds.com/#capabilities">Capabilities</a></li><li><a href="https://nikobuilds.com/#protocol">Process</a></li><li><a href="https://nikobuilds.com/#contact">Contact</a></li><li><a class="menu" href="https://nikobuilds.com/#contact">Menu <i></i></a></li></ul>
+</nav>
+
+<header class="phero"><div class="w">
+ <p class="M crumb"><a href="https://nikobuilds.com/">niko_builds</a> // asset.library</p>
+ <h1 class="X">Collage <span class="S">library.</span></h1>
+ <div class="hrow">
+  <p>Free cut-outs, wipes and GIFs for collage edits. <b>CC0 — use them anywhere, no credit needed.</b> Built by niko_builds and the community.</p>
+  <div class="cta"><a class="btn f" href="#browse">Browse →</a><a class="btn" href="#upload">Upload a sticker →</a></div>
+ </div>
+</div></header>
+
+<section id="browse" class="tight"><div class="w">
+ <div class="ctl" style="margin-top:0">
+  <div class="tabs" id="ltype" role="group" aria-label="Asset type"></div>
+  <div class="opts" id="lpack" role="group" aria-label="Pack"></div>
+  <label class="srch M" for="lq">Search<input id="lq" type="search" placeholder="cloud, cinema, wipe…" autocomplete="off"></label>
+ </div>
+ <div class="lgrid" id="lgrid" aria-live="polite"></div>
+ <div class="lfoot M"><span id="lcount">Loading library…</span><a href="#upload">Upload a sticker →</a></div>
+</div></section>
+
+<section id="upload"><div class="w">
+ <div class="head">
+  <div><p class="M">[ Submit.cutout ]</p><h2 class="X">Add your <span class="S">sticker.</span></h2></div>
+  <p class="M" style="max-width:32em;text-align:right">Drop a green-screen image // see your sticker instantly // reviewed before it goes live</p>
+ </div>
+ <div class="up">
+  <div>
+   <div class="drop" id="drop">
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose an image">
+    <div class="em">
+     <div class="ic" style="margin:0 auto 14px">+</div>
+     <h3 class="X">Drop your <span class="S">cut-out</span></h3>
+     <p style="margin:12px auto 0">One subject on a flat bright green background. PNG, JPG or WebP, longest side 1000px+, up to 8 MB.</p>
+     <p class="M" style="margin-top:18px">or click to choose</p>
+    </div>
+    <div class="pv">
+     <div class="stage">
+      <div class="tabs" id="vtab" role="group" aria-label="Preview"><button type="button" data-v="st" aria-pressed="true">Sticker</button><button type="button" data-v="og" aria-pressed="false">Original</button></div>
+      <canvas id="cv" role="img" aria-label="Sticker preview"></canvas>
+     </div>
+     <div class="pbar"><span class="M" id="fname"></span><button type="button" id="swap">Replace</button></div>
+    </div>
+   </div>
+   <ul class="chk" id="chk">
+    <li data-k="type">PNG, JPG or WebP</li>
+    <li data-k="size">Up to 8 MB</li>
+    <li data-k="dim">Longest side 1000px or more</li>
+    <li data-k="green">Flat green background</li>
+   </ul>
+   <p class="M" style="margin-top:18px">Need a cut-out? <a href="https://nikobuilds.com/prompts.html" style="color:var(--ac)">Build the prompt in the lab →</a></p>
+  </div>
+
+  <div>
+   <form class="frm" id="sub" name="sticker-submit" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="form-name" value="sticker-submit">
+    <p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <p class="M">Submission // CC0 1.0</p>
+    <div class="fld"><label class="M" for="f-name">What is it?</label><input type="text" id="f-name" name="name" placeholder="Vintage film projector" required><span class="err" id="e-name"></span></div>
+    <div class="two">
+     <div class="fld"><label class="M" for="f-pack">Pack</label><select id="f-pack" name="pack"><option value="mediterranean">Mediterranean</option><option value="old-hollywood">Old Hollywood</option><option value="sky">Sky</option><option value="other">Other — suggest one</option></select></div>
+     <div class="fld"><label class="M" for="f-handle">Your handle</label><input type="text" id="f-handle" name="handle" placeholder="@yourname" required><span class="err" id="e-handle"></span></div>
+    </div>
+    <div class="fld"><label class="M" for="f-tags">Tags</label><input type="text" id="f-tags" name="tags" placeholder="cinema, retro, machine"></div>
+    <div class="fld"><label class="M" for="f-tool">Made with</label><input type="text" id="f-tool" name="tool" placeholder="Higgsfield, Nano Banana, photo…" required><span class="err" id="e-tool"></span></div>
+    <label class="cb" for="f-rights"><input type="checkbox" id="f-rights" name="rights" value="yes"><span>I made this or have the right to share it, and I release it under CC0 1.0.</span></label>
+    <label class="cb" for="f-clean"><input type="checkbox" id="f-clean" name="clean" value="yes"><span>No logos, no real identifiable people, nothing NSFW.</span></label>
+    <span class="err" id="e-cb"></span>
+    <span class="err" id="e-file"></span>
+    <button class="btn f" type="submit" id="go">Submit sticker →</button>
+    <p class="M" style="margin-top:14px;text-align:center">Reviewed by hand // live in the library once approved</p>
+   </form>
+   <div class="done" id="done" hidden>
+    <p class="M">Transmission.received</p>
+    <h3 class="X">Thanks — it's <span class="S">in review.</span></h3>
+    <p>Your sticker is in the queue. Once it's approved it appears in the library with your handle on it.</p>
+    <div class="cta" style="margin-top:26px"><button class="btn" type="button" id="again">Upload another →</button><a class="btn" href="#browse">Back to library →</a></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="w M"><span>© MMXXVI niko<span style="color:var(--ac)">_</span>builds · Athens · Worldwide</span><span><a href="./">Library</a> · <a href="https://nikobuilds.com/prompts.html">Prompts</a> · <a href="#">Instagram</a> · <a href="#">YouTube</a></span></div></footer>
+<script src="site.js"></script>
+<script>{
+const BASE="";/* this repo serves its own manifest.json + library/ */
+/* ---------- library ---------- */
+const kind=a=>a.type||(a.files&&a.files.gif?"gif":(a.tags||[]).includes("wipe")?"wipe":"sticker");
+const L={assets:[],type:"all",pack:"all",q:""};
+const TYPES=[["all","All"],["sticker","Stickers"],["wipe","Wipes"],["gif","GIFs"]];
+function lrender(){
+ const cnt=t=>t==="all"?L.assets.length:L.assets.filter(a=>kind(a)===t).length;
+ $("ltype").innerHTML=TYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${L.type===k}">${l}<b>${cnt(k)}</b></button>`).join("");
+ const packs=["all",...new Set(L.assets.map(a=>a.pack))];
+ $("lpack").innerHTML=packs.map(p=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${L.pack===p}">${p==="all"?"All packs":esc(p.replace(/-/g," "))}</button>`).join("");
+ const q=L.q.trim().toLowerCase();
+ const list=L.assets.filter(a=>(L.type==="all"||kind(a)===L.type)&&(L.pack==="all"||a.pack===L.pack)&&(!q||[a.name,a.pack,...(a.tags||[])].join(" ").toLowerCase().includes(q)));
+ if(!list.length){
+  $("lgrid").innerHTML=L.type==="gif"&&!q?`<div class="empty"><p class="M">GIF.pack // in production</p><h3 class="X">Animated stickers <span class="S">soon.</span></h3><p>Looping GIFs for collage edits are next. Follow on Instagram to catch the drop.</p></div>`
+  :`<div class="empty"><p class="M">No.match</p><h3 class="X">Nothing <span class="S">here yet.</span></h3><p>Try another word — or make it and submit it.</p></div>`;
+ }else{
+  $("lgrid").innerHTML=list.map((a,i)=>{const k=kind(a),f=a.files||{};return `<article class="as">
+   <div class="st"><img loading="lazy" src="${esc(BASE+(f.gif||f.preview))}" alt="${esc(a.name)}" style="--r:${(i%2?1:-1)*(1+i%3)}deg"><span class="ty M ${k==="wipe"?"wp":""}">${k}</span></div>
+   <div class="bd"><h3 class="X">${esc(a.name)}</h3><span class="tg M">${esc(a.pack.replace(/-/g," "))} · ${esc((a.tags||[]).slice(0,3).join(" · "))}</span><span class="tg M">${esc(a.author||"")} · ${a.width}×${a.height}</span></div>
+   <div class="dl M">${f.gif?`<a href="${esc(BASE+f.gif)}" download>GIF ↓</a><a href="${esc(BASE+(f.sticker||f.gif))}" download>Sticker ↓</a>`:`<a href="${esc(BASE+f.sticker)}" download>Sticker ↓</a><a href="${esc(BASE+f.clean)}" download>Clean PNG ↓</a>`}</div>
+  </article>`}).join("");
+ }
+ $("lcount").textContent=`${String(list.length).padStart(2,"0")} / ${String(L.assets.length).padStart(2,"0")} files // ${packs.length-1} packs`;
+}
+$("ltype").addEventListener("click",e=>{const b=e.target.closest("button");if(b){L.type=b.dataset.t;lrender()}});
+$("lpack").addEventListener("click",e=>{const b=e.target.closest("button");if(b){L.pack=b.dataset.p;lrender()}});
+$("lq").addEventListener("input",e=>{L.q=e.target.value;lrender()});
+
+
+fetch(BASE+"manifest.json").then(r=>r.json()).then(m=>{L.assets=m.assets||[];lrender()})
+ .catch(()=>{$("lcount").textContent="Library offline // check manifest.json path";lrender()});
+
+/* ---------- upload ---------- */
+const MAX=8*1024*1024,MIN=1000;
+let file=null,img=null,okFile=false,view="st";
+const drop=$("drop"),inp=$("file"),cv=$("cv"),cx=cv.getContext("2d");
+const setChk=(k,st,txt)=>{const li=$("chk").querySelector(`[data-k=${k}]`);li.className=st;if(txt)li.textContent=txt};
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)take(f)});
+inp.addEventListener("change",()=>{if(inp.files[0])take(inp.files[0])});
+$("swap").onclick=()=>{inp.value="";inp.click()};
+$("vtab").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;$("vtab").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));paint()});
+
+function take(f){
+ file=f;$("e-file").textContent="";
+ const typeOk=/^image\/(png|jpeg|webp)$/.test(f.type),sizeOk=f.size<=MAX;
+ setChk("type",typeOk?"ok":"bad",typeOk?"PNG, JPG or WebP":"Use a PNG, JPG or WebP file");
+ setChk("size",sizeOk?"ok":"bad",sizeOk?`Up to 8 MB — ${(f.size/1048576).toFixed(1)} MB`:`Too big — ${(f.size/1048576).toFixed(1)} MB, max 8 MB`);
+ okFile=typeOk&&sizeOk;
+ if(!typeOk){setChk("dim","");setChk("green","");return}
+ const url=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>{img=im;const L2=Math.max(im.naturalWidth,im.naturalHeight),dimOk=L2>=MIN;
+  setChk("dim",dimOk?"ok":"bad",dimOk?`Longest side ${L2}px`:`Longest side ${L2}px — needs 1000px or more`);
+  okFile=okFile&&dimOk;
+  $("fname").textContent=`${f.name} · ${im.naturalWidth}×${im.naturalHeight}`;
+  drop.classList.add("has");paint();URL.revokeObjectURL(url)};
+ im.onerror=()=>{setChk("type","bad","Couldn't read this image");okFile=false};
+ im.src=url;
+}
+function paint(){
+ if(!img)return;
+ const sc=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);
+ const pad=Math.round(Math.max(w,h)*.04);
+ const src=document.createElement("canvas");src.width=w;src.height=h;const sx=src.getContext("2d");sx.drawImage(img,0,0,w,h);
+ const d=sx.getImageData(0,0,w,h),p=d.data;
+ /* green check on the frame edge */
+ let edge=0,green=0;const isG=i=>p[i+1]>120&&p[i+1]-p[i]>50&&p[i+1]-p[i+2]>50;
+ for(let x=0;x<w;x+=6){for(const y of[0,h-1]){edge++;if(isG((y*w+x)*4))green++}}
+ for(let y=0;y<h;y+=6){for(const x of[0,w-1]){edge++;if(isG((y*w+x)*4))green++}}
+ const gr=green/edge;
+ setChk("green",gr>.8?"ok":gr>.45?"warn":"bad",gr>.8?"Flat green background detected":gr>.45?"Background is only partly green — edges may key badly":"No green background found — this will be rejected");
+ cv.width=w+pad*2;cv.height=h+pad*2;cx.clearRect(0,0,cv.width,cv.height);
+ if(view==="og"){cx.drawImage(src,pad,pad);return}
+ /* key green + despill */
+ for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],m=Math.max(r,b),k=g-m;
+  if(k>60&&g>90)p[i+3]=0;else if(k>22){p[i+3]=Math.round(p[i+3]*(1-(k-22)/38));p[i+1]=m}else if(g>m)p[i+1]=m+(g-m)*.5}
+ sx.putImageData(d,0,0);
+ /* white paper border */
+ const sil=document.createElement("canvas");sil.width=w;sil.height=h;const so=sil.getContext("2d");
+ so.drawImage(src,0,0);so.globalCompositeOperation="source-in";so.fillStyle="#fff";so.fillRect(0,0,w,h);
+ const r=Math.max(4,Math.round(Math.max(w,h)*.014));
+ cx.save();cx.shadowColor="rgba(0,0,0,.45)";cx.shadowBlur=r*2;cx.shadowOffsetY=r;
+ for(let a=0;a<24;a++){const t=a/24*Math.PI*2;cx.drawImage(sil,pad+Math.cos(t)*r,pad+Math.sin(t)*r)}
+ cx.restore();cx.drawImage(src,pad,pad);
+}
+
+/* ---------- submit (Netlify Forms) ---------- */
+const need=[["f-name","e-name","Name it — this becomes the asset name"],["f-handle","e-handle","Add a handle so we can credit you"],["f-tool","e-tool","Say what you made it with"]];
+need.forEach(([f,e])=>$(f).addEventListener("input",()=>$(e).textContent=""));
+["f-rights","f-clean"].forEach(id=>$(id).addEventListener("change",()=>$("e-cb").textContent=""));
+$("sub").addEventListener("submit",async e=>{
+ e.preventDefault();let bad=false;
+ need.forEach(([f,er,msg])=>{if(!$(f).value.trim()){$(er).textContent=msg;bad=true}});
+ if(!$("f-rights").checked||!$("f-clean").checked){$("e-cb").textContent="Tick both boxes to submit";bad=true}
+ if(!file){$("e-file").textContent="Add an image on the left first";bad=true}
+ else if(!okFile){$("e-file").textContent="Fix the image checks on the left first";bad=true}
+ if(bad)return;
+ const fd=new FormData($("sub"));fd.append("image",file,file.name);
+ const go=$("go");go.setAttribute("aria-busy","true");go.textContent="Sending…";
+ try{const r=await fetch("/",{method:"POST",body:fd});if(!r.ok)throw 0;
+  $("sub").hidden=true;$("done").hidden=false;$("done").scrollIntoView({behavior:"smooth",block:"center"});
+ }catch{ $("e-file").textContent="Couldn't send right now. The upload works on the live site (Netlify Forms) — not inside this preview.";}
+ finally{go.removeAttribute("aria-busy");go.textContent="Submit sticker →"}
+});
+$("again").onclick=()=>{$("sub").reset();file=img=null;okFile=false;drop.classList.remove("has");inp.value="";
+ ["type","size","dim","green"].forEach((k,i)=>setChk(k,"",["PNG, JPG or WebP","Up to 8 MB","Longest side 1000px or more","Flat green background"][i]));
+ $("done").hidden=true;$("sub").hidden=false};
+}</script>
+</body>
+</html>

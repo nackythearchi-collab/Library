@@ -37,10 +37,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Pull submissions from Netlify
-        run: python scripts/accept.py | tee result.txt
+        run: |
+          set -o pipefail
+          python scripts/accept.py | tee result.txt
 
       - name: Process into the library
-        run: python scripts/process.py | tee -a result.txt
+        run: |
+          set -o pipefail
+          python scripts/process.py | tee -a result.txt
 
       - name: Commit and push
         run: |

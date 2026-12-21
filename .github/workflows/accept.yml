@@ -58,9 +58,10 @@ jobs:
       - name: Clear accepted submissions in Netlify
         if: inputs.clear && hashFiles('accepted_ids.txt') != ''
         run: |
-          while read -r id; do
+          while read -r id || [ -n "$id" ]; do
             [ -z "$id" ] && continue
-            curl -sf -X DELETE -H "Authorization: Bearer $NETLIFY_TOKEN" "https://api.netlify.com/api/v1/submissions/$id" && echo "cleared $id"
+            code=$(curl -s -o /dev/null -w "%{http_code}" -X DELETE -H "Authorization: Bearer $NETLIFY_TOKEN" "https://api.netlify.com/api/v1/submissions/$id")
+            echo "clear $id -> HTTP $code"
           done < accepted_ids.txt
 
       - name: Summary

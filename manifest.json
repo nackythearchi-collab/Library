@@ -167,6 +167,25 @@
       }
     },
     {
+      "id": "memes/bethoven-meme",
+      "pack": "memes",
+      "name": "Bethoven meme",
+      "tags": [
+        "meme",
+        "music"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 787,
+      "height": 970,
+      "added": "2026-12-21",
+      "files": {
+        "clean": "library/memes/bethoven-meme/clean.png",
+        "sticker": "library/memes/bethoven-meme/sticker.png",
+        "preview": "library/memes/bethoven-meme/preview.webp"
+      }
+    },
+    {
       "id": "old-hollywood/clapperboard",
       "pack": "old-hollywood",
       "name": "Clapperboard",
@@ -414,6 +433,7 @@
   ],
   "packs": [
     "mediterranean",
+    "memes",
     "old-hollywood",
     "sky"
   ],

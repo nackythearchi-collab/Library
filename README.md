@@ -22,7 +22,7 @@ Current packs: **sky**, **mediterranean**, **old-hollywood**.
 
 Anyone can add cut-outs. See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 
-1. Make an image of one subject on a **flat, solid bright green background** (longest side 1000px or more).
+1. Make a **transparent PNG** cut-out, or one subject on a **flat, solid bright green background** (longest side 700px or more).
 2. Submit it through the form on the website, or open a pull request that adds it to `inbox/<pack>/`.
 3. A bot keys out the green, adds the white border, builds the preview and updates the manifest. Every submission is reviewed before it goes live.
 

@@ -45,7 +45,7 @@
 <section id="upload"><div class="w">
  <div class="head">
   <div><p class="M">[ Submit.cutout ]</p><h2 class="X">Add your <span class="S">sticker.</span></h2></div>
-  <p class="M" style="max-width:32em;text-align:right">Drop a green-screen image // see your sticker instantly // reviewed before it goes live</p>
+  <p class="M" style="max-width:32em;text-align:right">Drop a transparent PNG or green-screen image // see your sticker instantly // reviewed before it goes live</p>
  </div>
  <div class="up">
   <div>
@@ -54,7 +54,7 @@
     <div class="em">
      <div class="ic" style="margin:0 auto 14px">+</div>
      <h3 class="X">Drop your <span class="S">cut-out</span></h3>
-     <p style="margin:12px auto 0">One subject on a flat bright green background. PNG, JPG or WebP, longest side 1000px+, up to 8 MB.</p>
+     <p style="margin:12px auto 0">A transparent PNG or one subject on a flat bright green background. Longest side 700px+, up to 8 MB.</p>
      <p class="M" style="margin-top:18px">or click to choose</p>
     </div>
     <div class="pv">
@@ -68,8 +68,8 @@
    <ul class="chk" id="chk">
     <li data-k="type">PNG, JPG or WebP</li>
     <li data-k="size">Up to 8 MB</li>
-    <li data-k="dim">Longest side 1000px or more</li>
-    <li data-k="green">Flat green background</li>
+    <li data-k="dim">Longest side 700px or more</li>
+    <li data-k="green">Transparent or green background</li>
    </ul>
    <p class="M" style="margin-top:18px">Need a cut-out? <a href="https://nikobuilds.com/prompts.html" style="color:var(--ac)">Build the prompt in the lab →</a></p>
   </div>
@@ -136,8 +136,8 @@ fetch(BASE+"manifest.json").then(r=>r.json()).then(m=>{L.assets=m.assets||[];lre
  .catch(()=>{$("lcount").textContent="Library offline // check manifest.json path";lrender()});
 
 /* ---------- upload ---------- */
-const MAX=8*1024*1024,MIN=1000;
-let file=null,img=null,okFile=false,view="st";
+const MAX=8*1024*1024,MIN=700;
+let file=null,img=null,okFile=false,view="st",mode="",bordered=false,base={};
 const drop=$("drop"),inp=$("file"),cv=$("cv"),cx=cv.getContext("2d");
 const setChk=(k,st,txt)=>{const li=$("chk").querySelector(`[data-k=${k}]`);li.className=st;if(txt)li.textContent=txt};
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
@@ -148,39 +148,56 @@ $("swap").onclick=()=>{inp.value="";inp.click()};
 $("vtab").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;$("vtab").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));paint()});
 
 function take(f){
- file=f;$("e-file").textContent="";
+ file=f;img=null;$("e-file").textContent="";
  const typeOk=/^image\/(png|jpeg|webp)$/.test(f.type),sizeOk=f.size<=MAX;
+ base={type:typeOk,size:sizeOk,dim:false,bg:false};
  setChk("type",typeOk?"ok":"bad",typeOk?"PNG, JPG or WebP":"Use a PNG, JPG or WebP file");
- setChk("size",sizeOk?"ok":"bad",sizeOk?`Up to 8 MB — ${(f.size/1048576).toFixed(1)} MB`:`Too big — ${(f.size/1048576).toFixed(1)} MB, max 8 MB`);
- okFile=typeOk&&sizeOk;
+ setChk("size",sizeOk?"ok":"bad",sizeOk?`Up to 8 MB — ${(f.size/1048576).toFixed(1)} MB`:`Too big: ${(f.size/1048576).toFixed(1)} MB, max 8 MB`);
+ okFile=false;
  if(!typeOk){setChk("dim","");setChk("green","");return}
  const url=URL.createObjectURL(f);const im=new Image();
- im.onload=()=>{img=im;const L2=Math.max(im.naturalWidth,im.naturalHeight),dimOk=L2>=MIN;
-  setChk("dim",dimOk?"ok":"bad",dimOk?`Longest side ${L2}px`:`Longest side ${L2}px — needs 1000px or more`);
-  okFile=okFile&&dimOk;
+ im.onload=()=>{img=im;const L2=Math.max(im.naturalWidth,im.naturalHeight);base.dim=L2>=MIN;
+  setChk("dim",base.dim?"ok":"bad",base.dim?`Longest side ${L2}px`:`Too small: ${L2}px, needs ${MIN}px+`);
+  analyse();
+  okFile=base.type&&base.size&&base.dim&&base.bg;
   $("fname").textContent=`${f.name} · ${im.naturalWidth}×${im.naturalHeight}`;
   drop.classList.add("has");paint();URL.revokeObjectURL(url)};
  im.onerror=()=>{setChk("type","bad","Couldn't read this image");okFile=false};
  im.src=url;
+}
+/* work out what the background is: transparent, green, or neither */
+function analyse(){
+ const sc=Math.min(1,600/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);
+ const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);
+ const p=x.getImageData(0,0,w,h).data;
+ let n=0,tr=0,gr=0;const at=(X,Y)=>(Y*w+X)*4;
+ const edge=i=>{n++;if(p[i+3]<40)tr++;else if(p[i+1]>120&&p[i+1]-p[i]>50&&p[i+1]-p[i+2]>50)gr++};
+ for(let X=0;X<w;X+=4){edge(at(X,0));edge(at(X,h-1))}
+ for(let Y=0;Y<h;Y+=4){edge(at(0,Y));edge(at(w-1,Y))}
+ mode=tr/n>.8?"trans":gr/n>.8?"green":tr/n+gr/n>.8?"green":"none";
+ base.bg=mode!=="none";
+ bordered=false;
+ if(mode==="trans"){/* already a sticker? look for a white rim just inside the cut-out */
+  let rim=0,wh=0;
+  for(let Y=4;Y<h-4;Y+=2)for(let X=4;X<w-4;X+=2){const i=at(X,Y);if(p[i+3]<200)continue;
+   if(p[at(X-4,Y)+3]<40||p[at(X+4,Y)+3]<40||p[at(X,Y-4)+3]<40||p[at(X,Y+4)+3]<40){rim++;if(Math.min(p[i],p[i+1],p[i+2])>225)wh++}}
+  bordered=rim>0&&wh/rim>.7;
+ }
+ setChk("green",base.bg?"ok":"bad",mode==="trans"?(bordered?"Transparent PNG — already a sticker":"Transparent PNG — border added for you"):mode==="green"?"Green background — keyed out for you":"Background must be transparent or flat green");
 }
 function paint(){
  if(!img)return;
  const sc=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);
  const pad=Math.round(Math.max(w,h)*.04);
  const src=document.createElement("canvas");src.width=w;src.height=h;const sx=src.getContext("2d");sx.drawImage(img,0,0,w,h);
- const d=sx.getImageData(0,0,w,h),p=d.data;
- /* green check on the frame edge */
- let edge=0,green=0;const isG=i=>p[i+1]>120&&p[i+1]-p[i]>50&&p[i+1]-p[i+2]>50;
- for(let x=0;x<w;x+=6){for(const y of[0,h-1]){edge++;if(isG((y*w+x)*4))green++}}
- for(let y=0;y<h;y+=6){for(const x of[0,w-1]){edge++;if(isG((y*w+x)*4))green++}}
- const gr=green/edge;
- setChk("green",gr>.8?"ok":gr>.45?"warn":"bad",gr>.8?"Flat green background detected":gr>.45?"Background is only partly green — edges may key badly":"No green background found — this will be rejected");
  cv.width=w+pad*2;cv.height=h+pad*2;cx.clearRect(0,0,cv.width,cv.height);
- if(view==="og"){cx.drawImage(src,pad,pad);return}
- /* key green + despill */
- for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],m=Math.max(r,b),k=g-m;
-  if(k>60&&g>90)p[i+3]=0;else if(k>22){p[i+3]=Math.round(p[i+3]*(1-(k-22)/38));p[i+1]=m}else if(g>m)p[i+1]=m+(g-m)*.5}
- sx.putImageData(d,0,0);
+ if(view==="og"||(mode==="trans"&&bordered)){cx.save();if(view!=="og"){cx.shadowColor="rgba(0,0,0,.45)";cx.shadowBlur=pad/2;cx.shadowOffsetY=pad/4}cx.drawImage(src,pad,pad);cx.restore();return}
+ if(mode==="green"){/* key green + despill */
+  const d=sx.getImageData(0,0,w,h),p=d.data;
+  for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],m=Math.max(r,b),k=g-m;
+   if(k>60&&g>90)p[i+3]=0;else if(k>22){p[i+3]=Math.round(p[i+3]*(1-(k-22)/38));p[i+1]=m}else if(g>m)p[i+1]=m+(g-m)*.5}
+  sx.putImageData(d,0,0);
+ }
  /* white paper border */
  const sil=document.createElement("canvas");sil.width=w;sil.height=h;const so=sil.getContext("2d");
  so.drawImage(src,0,0);so.globalCompositeOperation="source-in";so.fillStyle="#fff";so.fillRect(0,0,w,h);
@@ -199,7 +216,7 @@ $("sub").addEventListener("submit",async e=>{
  need.forEach(([f,er,msg])=>{if(!$(f).value.trim()){$(er).textContent=msg;bad=true}});
  if(!$("f-rights").checked){$("e-cb").textContent="Tick the box to submit";bad=true}
  if(!file){$("e-file").textContent="Add an image on the left first";bad=true}
- else if(!okFile){$("e-file").textContent="Fix the image checks on the left first";bad=true}
+ else if(!okFile){const why=[!base.type&&"wrong file type",!base.size&&"file over 8 MB",!base.dim&&`image under ${MIN}px`,!base.bg&&"background isn't transparent or green"].filter(Boolean);$("e-file").textContent="Image problem: "+(why.join(", ")||"still loading")+".";bad=true}
  if(bad)return;
  const fd=new FormData($("sub"));fd.append("image",file,file.name);
  const go=$("go");go.setAttribute("aria-busy","true");go.textContent="Sending…";
@@ -208,8 +225,8 @@ $("sub").addEventListener("submit",async e=>{
  }catch{ $("e-file").textContent="Couldn't send right now. The upload works on the live site (Netlify Forms) — not inside this preview.";}
  finally{go.removeAttribute("aria-busy");go.textContent="Submit sticker →"}
 });
-$("again").onclick=()=>{$("sub").reset();file=img=null;okFile=false;drop.classList.remove("has");inp.value="";
- ["type","size","dim","green"].forEach((k,i)=>setChk(k,"",["PNG, JPG or WebP","Up to 8 MB","Longest side 1000px or more","Flat green background"][i]));
+$("again").onclick=()=>{$("sub").reset();file=img=null;okFile=false;mode="";base={};drop.classList.remove("has");inp.value="";
+ ["type","size","dim","green"].forEach((k,i)=>setChk(k,"",["PNG, JPG or WebP","Up to 8 MB","Longest side 700px or more","Transparent or green background"][i]));
  $("done").hidden=true;$("sub").hidden=false};
 }</script>
 </body>

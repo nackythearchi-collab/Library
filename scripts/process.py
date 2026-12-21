@@ -31,7 +31,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 INBOX, LIB, MANIFEST = ROOT / "inbox", ROOT / "library", ROOT / "manifest.json"
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
-MIN_SIDE = 1000         # px, longest side of the source
+MIN_SIDE = 700          # px, longest side of the source
 MAX_SIDE = 2400         # px, longest side kept in clean/sticker
 PREVIEW = 640           # px, longest side of preview.webp
 LICENSE = "CC0-1.0"
@@ -52,13 +52,39 @@ def key_green(img):
     return f.astype(np.uint8), (alpha * 255).astype(np.uint8)
 
 
-def quality_check(img, alpha):
+def read_input(path):
+    """Return (bgr, alpha, mode). mode is 'trans' for a transparent PNG/WebP, else 'green'."""
+    raw = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    if raw is None:
+        return None, None, None
+    if raw.ndim == 2:
+        raw = cv2.cvtColor(raw, cv2.COLOR_GRAY2BGR)
+    if raw.shape[2] == 4:
+        a = raw[..., 3]
+        edge = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+        if (edge < 40).mean() > 0.8:                 # already cut out
+            return raw[..., :3].copy(), a.copy(), "trans"
+        raw = raw[..., :3]
+    rgb, alpha = key_green(raw)
+    return rgb, alpha, "green"
+
+
+def has_white_rim(rgb, alpha):
+    """True when a transparent cut-out already has a white sticker border."""
+    m = (alpha > 200).astype(np.uint8)
+    rim = (m - cv2.erode(m, np.ones((7, 7), np.uint8))).astype(bool)
+    if rim.sum() == 0:
+        return False
+    return (rgb[rim].min(axis=1) > 225).mean() > 0.7
+
+
+def quality_check(img, alpha, mode="green"):
     h, w = img.shape[:2]
     if max(h, w) < MIN_SIDE:
         return f"too small ({w}x{h}); longest side must be at least {MIN_SIDE}px"
     border = np.concatenate([alpha[0], alpha[-1], alpha[:, 0], alpha[:, -1]])
     if (border < 40).mean() < 0.6:
-        return "background is not a clean solid green (edges did not key out)"
+        return "background is not transparent or a clean solid green (edges did not key out)"
     cover = (alpha > 128).mean()
     if cover < 0.02:
         return "almost nothing left after keying — is the subject green?"
@@ -136,14 +162,20 @@ def write_asset(pack, slug, meta, clean, sticker, manifest):
 
 
 def process(path, pack, manifest):
-    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
-    if img is None:
+    rgb, alpha, mode = read_input(path)
+    if rgb is None:
         return f"{path.name}: could not read image"
-    rgb, alpha = key_green(img)
-    err = quality_check(img, alpha)
+    err = quality_check(rgb, alpha, mode)
     if err:
         return f"{path.name}: {err}"
     meta = meta_for(path)
+    if mode == "trans" and not meta["split"] and (meta.get("bordered") or has_white_rim(rgb, alpha)):
+        # finished sticker: keep it as-is (no second border); clean == sticker
+        rgba = np.dstack([rgb, alpha])
+        ys, xs = np.where(alpha > 0)
+        rgba = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        write_asset(pack, slugify(meta.get("slug") or meta["name"]), meta, rgba, rgba, manifest)
+        return None
     if meta.get("neutral"):
         g = cv2.cvtColor(rgb, cv2.COLOR_BGR2GRAY).astype(np.float32)
         rgb = np.dstack([g + 6, g + 3, g]).clip(0, 255).astype(np.uint8)

@@ -1,0 +1,65 @@
+name: Accept submissions
+
+# Review in Netlify first (delete / mark as spam what you don't want).
+# Then run this: every submission still listed goes into the library.
+on:
+  workflow_dispatch:
+    inputs:
+      pack:
+        description: "Pack to file them under (e.g. memes, sky, community)"
+        required: true
+        default: "community"
+      clear:
+        description: "Delete the accepted submissions from Netlify afterwards"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency: library-write
+
+jobs:
+  accept:
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      PACK: ${{ inputs.pack }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Pull submissions from Netlify
+        run: python scripts/accept.py | tee result.txt
+
+      - name: Process into the library
+        run: python scripts/process.py | tee -a result.txt
+
+      - name: Commit and push
+        run: |
+          git config user.name  "collage-bot"
+          git config user.email "collage-bot@users.noreply.github.com"
+          git add -A library manifest.json inbox
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "Accept submissions into ${PACK}: $(date -u +%F)"
+          git push
+
+      - name: Clear accepted submissions in Netlify
+        if: inputs.clear && hashFiles('accepted_ids.txt') != ''
+        run: |
+          while read -r id; do
+            [ -z "$id" ] && continue
+            curl -sf -X DELETE -H "Authorization: Bearer $NETLIFY_TOKEN" "https://api.netlify.com/api/v1/submissions/$id" && echo "cleared $id"
+          done < accepted_ids.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo "## Accepted into \`${PACK}\`"; echo '```'; cat result.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

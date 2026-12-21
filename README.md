@@ -69,3 +69,13 @@ This repo is its own site. Deploy it on Netlify (Import from GitHub, no build co
 - **The main website** stays in its own repo. Its nav links to this subdomain, and its home page can read `https://library.nikobuilds.com/manifest.json` (CORS is open in `netlify.toml`) to show counts or featured stickers.
 - **Updating:** push to `inbox/` → the Action processes it and commits `library/` + `manifest.json` → Netlify redeploys. No HTML changes needed.
 - Links back to the main website use `https://nikobuilds.com`; replace it with your real domain in `index.html`.
+
+## Accepting submissions (one button)
+
+1. Review in Netlify → Forms → sticker-submit. Delete or mark as spam anything you don't want.
+2. On GitHub: Actions → **Accept submissions** → Run workflow → type the pack (e.g. `memes`) → Run.
+3. Everything still listed is downloaded, processed, committed, and cleared from Netlify. Netlify redeploys and it's live.
+
+Needs two repository secrets (Settings → Secrets and variables → Actions):
+- `NETLIFY_TOKEN`: Netlify → User settings → Applications → Personal access tokens → New access token.
+- `NETLIFY_SITE_ID`: Netlify → your library site → Site configuration → Site details → Site ID.

@@ -2,3 +2,4 @@ inbox/_done/
 work/
 __pycache__/
 .DS_Store
+accepted_ids.txt

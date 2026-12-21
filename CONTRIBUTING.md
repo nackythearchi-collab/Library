@@ -45,11 +45,8 @@ Upload through the "Submit a cut-out" form on the niko_builds assets page.
 |---|---|---|
 | Image (green background, longest side ≥ 1000px) | File upload, PNG/JPG, max 20 MB | yes |
 | What is it? | Short text (becomes the asset name) | yes |
-| Pack | Dropdown: Sky · Mediterranean · Old Hollywood · Other (suggest) | yes |
 | Tags | Short text, comma separated | no |
 | Your handle (for credit) | Short text, e.g. @yourname | yes |
-| Tool used to make it | Short text (Higgsfield, Midjourney, photo, …) | yes |
-| I made this or have the right to share it, and I release it under CC0 1.0 | Checkbox | yes |
-| It contains no logos, real people or NSFW content | Checkbox | yes |
+| I can share this, it has no logos, real people or NSFW, and I release it under CC0 | Checkbox | yes |
 
-Review each submission, then save the image as `inbox/<pack>/<name>--<handle>.png` and push. The Action does the rest.
+Review each submission, pick its pack, then save the image as `inbox/<pack>/<name>--<handle>.png` and push. The Action does the rest.

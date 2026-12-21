@@ -79,15 +79,12 @@
     <input type="hidden" name="form-name" value="sticker-submit">
     <p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     <p class="M">Submission // CC0 1.0</p>
-    <div class="fld"><label class="M" for="f-name">What is it?</label><input type="text" id="f-name" name="name" placeholder="Vintage film projector" required><span class="err" id="e-name"></span></div>
     <div class="two">
-     <div class="fld"><label class="M" for="f-pack">Pack</label><select id="f-pack" name="pack"><option value="mediterranean">Mediterranean</option><option value="old-hollywood">Old Hollywood</option><option value="sky">Sky</option><option value="other">Other — suggest one</option></select></div>
+     <div class="fld"><label class="M" for="f-name">What is it?</label><input type="text" id="f-name" name="name" placeholder="Film projector" required><span class="err" id="e-name"></span></div>
      <div class="fld"><label class="M" for="f-handle">Your handle</label><input type="text" id="f-handle" name="handle" placeholder="@yourname" required><span class="err" id="e-handle"></span></div>
     </div>
     <div class="fld"><label class="M" for="f-tags">Tags</label><input type="text" id="f-tags" name="tags" placeholder="cinema, retro, machine"></div>
-    <div class="fld"><label class="M" for="f-tool">Made with</label><input type="text" id="f-tool" name="tool" placeholder="Higgsfield, Nano Banana, photo…" required><span class="err" id="e-tool"></span></div>
-    <label class="cb" for="f-rights"><input type="checkbox" id="f-rights" name="rights" value="yes"><span>I made this or have the right to share it, and I release it under CC0 1.0.</span></label>
-    <label class="cb" for="f-clean"><input type="checkbox" id="f-clean" name="clean" value="yes"><span>No logos, no real identifiable people, nothing NSFW.</span></label>
+    <label class="cb" for="f-rights"><input type="checkbox" id="f-rights" name="rights" value="yes"><span>I can share this, it has no logos, real people or NSFW, and I release it under CC0.</span></label>
     <span class="err" id="e-cb"></span>
     <span class="err" id="e-file"></span>
     <button class="btn f" type="submit" id="go">Submit sticker →</button>
@@ -194,13 +191,13 @@ function paint(){
 }
 
 /* ---------- submit (Netlify Forms) ---------- */
-const need=[["f-name","e-name","Name it — this becomes the asset name"],["f-handle","e-handle","Add a handle so we can credit you"],["f-tool","e-tool","Say what you made it with"]];
+const need=[["f-name","e-name","Name it — this becomes the asset name"],["f-handle","e-handle","Add a handle so we can credit you"]];
 need.forEach(([f,e])=>$(f).addEventListener("input",()=>$(e).textContent=""));
-["f-rights","f-clean"].forEach(id=>$(id).addEventListener("change",()=>$("e-cb").textContent=""));
+$("f-rights").addEventListener("change",()=>$("e-cb").textContent="");
 $("sub").addEventListener("submit",async e=>{
  e.preventDefault();let bad=false;
  need.forEach(([f,er,msg])=>{if(!$(f).value.trim()){$(er).textContent=msg;bad=true}});
- if(!$("f-rights").checked||!$("f-clean").checked){$("e-cb").textContent="Tick both boxes to submit";bad=true}
+ if(!$("f-rights").checked){$("e-cb").textContent="Tick the box to submit";bad=true}
  if(!file){$("e-file").textContent="Add an image on the left first";bad=true}
  else if(!okFile){$("e-file").textContent="Fix the image checks on the left first";bad=true}
  if(bad)return;

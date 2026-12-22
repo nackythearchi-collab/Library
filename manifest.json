@@ -186,6 +186,47 @@
       }
     },
     {
+      "id": "memes/mona-lisa-meme",
+      "pack": "memes",
+      "name": "Mona Lisa Meme",
+      "tags": [
+        "meme",
+        "painting",
+        "music"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 749,
+      "height": 907,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/memes/mona-lisa-meme/clean.png",
+        "sticker": "library/memes/mona-lisa-meme/sticker.png",
+        "preview": "library/memes/mona-lisa-meme/preview.webp"
+      }
+    },
+    {
+      "id": "old-hollywood/black-convertible",
+      "pack": "old-hollywood",
+      "name": "Black Convertible",
+      "tags": [
+        "car",
+        "vintage",
+        "convertible",
+        "transport"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1845,
+      "height": 655,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/old-hollywood/black-convertible/clean.png",
+        "sticker": "library/old-hollywood/black-convertible/sticker.png",
+        "preview": "library/old-hollywood/black-convertible/preview.webp"
+      }
+    },
+    {
       "id": "old-hollywood/clapperboard",
       "pack": "old-hollywood",
       "name": "Clapperboard",
@@ -429,14 +470,139 @@
         "sticker": "library/sky/seaplane/sticker.png",
         "preview": "library/sky/seaplane/preview.webp"
       }
+    },
+    {
+      "id": "vintage-print/bougainvillea-pot",
+      "pack": "vintage-print",
+      "name": "Bougainvillea Pot",
+      "tags": [
+        "flowers",
+        "plants",
+        "greece",
+        "illustration"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1469,
+      "height": 2119,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/vintage-print/bougainvillea-pot/clean.png",
+        "sticker": "library/vintage-print/bougainvillea-pot/sticker.png",
+        "preview": "library/vintage-print/bougainvillea-pot/preview.webp"
+      }
+    },
+    {
+      "id": "vintage-print/cloud-illustrated",
+      "pack": "vintage-print",
+      "name": "Cloud (Illustrated)",
+      "tags": [
+        "cloud",
+        "sky",
+        "illustration"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1827,
+      "height": 851,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/vintage-print/cloud-illustrated/clean.png",
+        "sticker": "library/vintage-print/cloud-illustrated/sticker.png",
+        "preview": "library/vintage-print/cloud-illustrated/preview.webp"
+      }
+    },
+    {
+      "id": "vintage-print/fisherman-with-donkey",
+      "pack": "vintage-print",
+      "name": "Fisherman with Donkey",
+      "tags": [
+        "people",
+        "animal",
+        "greece",
+        "illustration"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1617,
+      "height": 1525,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/vintage-print/fisherman-with-donkey/clean.png",
+        "sticker": "library/vintage-print/fisherman-with-donkey/sticker.png",
+        "preview": "library/vintage-print/fisherman-with-donkey/preview.webp"
+      }
+    },
+    {
+      "id": "vintage-print/fishing-caique",
+      "pack": "vintage-print",
+      "name": "Fishing Caique",
+      "tags": [
+        "boat",
+        "sea",
+        "greece",
+        "illustration"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 2049,
+      "height": 1446,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/vintage-print/fishing-caique/clean.png",
+        "sticker": "library/vintage-print/fishing-caique/sticker.png",
+        "preview": "library/vintage-print/fishing-caique/preview.webp"
+      }
+    },
+    {
+      "id": "vintage-print/seagull-illustrated",
+      "pack": "vintage-print",
+      "name": "Seagull (Illustrated)",
+      "tags": [
+        "bird",
+        "sky",
+        "illustration"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 1768,
+      "height": 1630,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/vintage-print/seagull-illustrated/clean.png",
+        "sticker": "library/vintage-print/seagull-illustrated/sticker.png",
+        "preview": "library/vintage-print/seagull-illustrated/preview.webp"
+      }
+    },
+    {
+      "id": "vintage-print/vintage-roadster",
+      "pack": "vintage-print",
+      "name": "Vintage Roadster",
+      "tags": [
+        "car",
+        "vintage",
+        "transport",
+        "illustration"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 2391,
+      "height": 876,
+      "added": "2026-12-22",
+      "files": {
+        "clean": "library/vintage-print/vintage-roadster/clean.png",
+        "sticker": "library/vintage-print/vintage-roadster/sticker.png",
+        "preview": "library/vintage-print/vintage-roadster/preview.webp"
+      }
     }
   ],
   "packs": [
     "mediterranean",
     "memes",
     "old-hollywood",
-    "sky"
+    "sky",
+    "vintage-print"
   ],
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "license": "CC0-1.0"
 }

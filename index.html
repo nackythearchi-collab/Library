@@ -220,9 +220,10 @@ $("sub").addEventListener("submit",async e=>{
  if(bad)return;
  const fd=new FormData($("sub"));fd.set("image",file,file.name);
  const go=$("go");go.setAttribute("aria-busy","true");go.textContent="Sending…";
- try{const r=await fetch("/",{method:"POST",body:fd});if(!r.ok)throw new Error(r.status);
+ try{/* uploads go to the Netlify form endpoint; this page itself is served from GitHub Pages */
+  await fetch(location.hostname.endsWith("netlify.app")?"/":"https://librarycollage.netlify.app/",{method:"POST",body:fd,mode:location.hostname.endsWith("netlify.app")?"same-origin":"no-cors"});
   $("sub").hidden=true;$("done").hidden=false;$("done").scrollIntoView({behavior:"smooth",block:"center"});
- }catch(err){ const c=err.message;$("e-file").textContent=c==="404"||c==="405"?"Uploads aren't connected on this page yet. They work on the Netlify site once Forms is turned on.":`Couldn't send (${c||"network error"}). Try again in a minute.`;}
+ }catch(err){ $("e-file").textContent="Couldn't send. Check your connection and try again.";}
  finally{go.removeAttribute("aria-busy");go.textContent="Submit sticker →"}
 });
 $("again").onclick=()=>{$("sub").reset();file=img=null;okFile=false;mode="";base={};drop.classList.remove("has");inp.value="";

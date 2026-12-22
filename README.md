@@ -16,7 +16,9 @@ Every asset has three files:
 
 Assets are grouped into packs under `library/<pack>/<asset>/`. Everything is listed in `manifest.json` (name, pack, tags, author, size and file paths), which the website reads.
 
-Current packs: **sky**, **mediterranean**, **old-hollywood**.
+Current packs: **sky**, **mediterranean**, **old-hollywood**, **memes**, **vintage-print**.
+
+**Animated GIFs:** drop a looping `.gif` into `inbox/<pack>/` and the script keeps the loop (`anim.gif`, longest side up to 720px, 12 MB max), saves its first frame as `sticker.png` and builds a preview. They show under the GIFs tab.
 
 ## Contributing
 

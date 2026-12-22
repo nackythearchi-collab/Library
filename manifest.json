@@ -196,13 +196,36 @@
       ],
       "author": "@niko_builds",
       "license": "CC0-1.0",
-      "width": 749,
-      "height": 907,
+      "width": 772,
+      "height": 931,
       "added": "2026-12-22",
       "files": {
         "clean": "library/memes/mona-lisa-meme/clean.png",
         "sticker": "library/memes/mona-lisa-meme/sticker.png",
         "preview": "library/memes/mona-lisa-meme/preview.webp"
+      }
+    },
+    {
+      "id": "memes/mozart-listening",
+      "pack": "memes",
+      "type": "gif",
+      "name": "Mozart Listening",
+      "tags": [
+        "meme",
+        "painting",
+        "music",
+        "headphones"
+      ],
+      "author": "@niko_builds",
+      "license": "CC0-1.0",
+      "width": 480,
+      "height": 480,
+      "frames": 59,
+      "added": "2026-12-22",
+      "files": {
+        "gif": "library/memes/mozart-listening/anim.gif",
+        "sticker": "library/memes/mozart-listening/sticker.png",
+        "preview": "library/memes/mozart-listening/preview.webp"
       }
     },
     {
@@ -545,8 +568,8 @@
       ],
       "author": "@niko_builds",
       "license": "CC0-1.0",
-      "width": 2049,
-      "height": 1446,
+      "width": 1788,
+      "height": 1673,
       "added": "2026-12-22",
       "files": {
         "clean": "library/vintage-print/fishing-caique/clean.png",

@@ -19,6 +19,12 @@ objects (e.g. three clouds) into separate assets.
 Add "neutral": true for white/grey subjects (clouds, smoke) to remove the
 cyan fringe the green screen leaves on soft edges.
 
+Animated GIFs (a looping clip of one subject) are copied as they are, resized
+to at most 720px and re-optimised, under library/<pack>/<slug>/:
+    anim.gif      the loop
+    sticker.png   its first frame, so there is always a still
+    preview.webp  small still for previews and shares
+
 Exit code 1 if any image fails the quality check (used by the GitHub Action).
 """
 import argparse, json, re, shutil, sys
@@ -30,7 +36,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 INBOX, LIB, MANIFEST = ROOT / "inbox", ROOT / "library", ROOT / "manifest.json"
-EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+GIF_SIDE = 720         # px, longest side kept for animated GIFs
+GIF_MAX_MB = 12        # refuse GIFs larger than this after optimising
 MIN_SIDE = 700          # px, longest side of the source
 MAX_SIDE = 2400         # px, longest side kept in clean/sticker
 PREVIEW = 640           # px, longest side of preview.webp
@@ -161,7 +169,53 @@ def write_asset(pack, slug, meta, clean, sticker, manifest):
     print(f"  ok   {entry['id']}  ({w}x{h})")
 
 
+def process_gif(path, pack, manifest):
+    """Animated GIF: keep the loop, cap its size, write a still and a preview."""
+    from PIL import Image, ImageSequence
+    try:
+        src = Image.open(path)
+    except Exception:
+        return f"{path.name}: could not read GIF"
+    frames, durations = [], []
+    for fr in ImageSequence.Iterator(src):
+        frames.append(fr.convert("RGBA"))
+        durations.append(fr.info.get("duration", src.info.get("duration", 80)))
+    if len(frames) < 2:
+        return f"{path.name}: not animated — submit it as a PNG instead"
+    w, h = frames[0].size
+    if max(w, h) < 240:
+        return f"{path.name}: too small ({w}x{h}); longest side must be at least 240px"
+    k = min(1.0, GIF_SIDE / max(w, h))
+    if k < 1:
+        frames = [f.resize((round(w * k), round(h * k)), Image.LANCZOS) for f in frames]
+    meta = meta_for(path)
+    slug = slugify(meta.get("slug") or meta["name"])
+    out = LIB / pack / slug
+    out.mkdir(parents=True, exist_ok=True)
+    frames[0].save(out / "anim.gif", save_all=True, append_images=frames[1:], duration=durations,
+                   loop=0, optimize=True, disposal=2)
+    if (out / "anim.gif").stat().st_size > GIF_MAX_MB * 1024 * 1024:
+        shutil.rmtree(out)
+        return f"{path.name}: larger than {GIF_MAX_MB} MB after optimising — trim or shorten it"
+    still = frames[0]
+    still.save(out / "sticker.png", optimize=True)
+    pv = still.copy(); pv.thumbnail((PREVIEW, PREVIEW)); pv.save(out / "preview.webp", quality=82)
+    fw, fh = frames[0].size
+    rel = lambda f: f"library/{pack}/{slug}/{f}"
+    entry = {
+        "id": f"{pack}/{slug}", "pack": pack, "type": "gif", "name": meta["name"], "tags": meta["tags"],
+        "author": meta["author"], "license": meta.get("license", LICENSE),
+        "width": fw, "height": fh, "frames": len(frames), "added": meta.get("added", date.today().isoformat()),
+        "files": {"gif": rel("anim.gif"), "sticker": rel("sticker.png"), "preview": rel("preview.webp")},
+    }
+    manifest["assets"] = [a for a in manifest["assets"] if a["id"] != entry["id"]] + [entry]
+    print(f"  ok   {entry['id']}  ({fw}x{fh}, {len(frames)} frames, GIF)")
+    return None
+
+
 def process(path, pack, manifest):
+    if path.suffix.lower() == ".gif":
+        return process_gif(path, pack, manifest)
     rgb, alpha, mode = read_input(path)
     if rgb is None:
         return f"{path.name}: could not read image"
@@ -218,8 +272,10 @@ def main():
         pack = slugify(p.parent.name)
         print(f"{pack}/{p.name}")
         if args.check:
-            img = cv2.imread(str(p))
-            err = f"{p.name}: could not read image" if img is None else quality_check(img, key_green(img)[1])
+            if p.suffix.lower() == ".gif":
+                print("  ok   GIF (checked when processed)"); continue
+            rgb, alpha, mode = read_input(p)
+            err = f"{p.name}: could not read image" if rgb is None else quality_check(rgb, alpha, mode)
             if err: errors.append(f"{pack}/{p.name}: {err}" if not err.startswith(p.name) else f"{pack}/{err}")
             else: print("  ok   passes quality check")
             continue
